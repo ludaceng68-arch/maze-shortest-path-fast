@@ -120,7 +120,9 @@ def solve_rows(rows, r, c):
         return 0
     # Extra starts/exits (not in the spec) are handled by seeding both
     # frontiers with every S / E cell; the common case stays scalar.
-    multi = grid.count(b"S") > 1 or grid.count(b"E") > 1
+    # A second-occurrence find is cheaper than two full count scans.
+    multi = (grid.find(b"S", start + 1) >= 0
+             or grid.find(b"E", goal + 1) >= 0)
     cells = r * c
     border_walls = 2 * w + 2 * r
     open_cells = cells - (grid.count(_WALL) - border_walls)
